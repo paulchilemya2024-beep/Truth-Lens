@@ -1,0 +1,91 @@
+
+CREATE TABLE public.mbfc_sources (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  source_name text NOT NULL,
+  factual_reporting text NOT NULL,
+  bias_rating text,
+  credibility_score integer NOT NULL DEFAULT 50,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE UNIQUE INDEX mbfc_sources_name_idx ON public.mbfc_sources (LOWER(source_name));
+
+ALTER TABLE public.mbfc_sources ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Anyone can read MBFC sources"
+  ON public.mbfc_sources
+  FOR SELECT
+  TO anon, authenticated
+  USING (true);
+
+INSERT INTO public.mbfc_sources (source_name, factual_reporting, bias_rating, credibility_score) VALUES
+  ('Associated Press', 'VERY HIGH', 'LEAST BIASED', 95),
+  ('Reuters', 'VERY HIGH', 'LEAST BIASED', 95),
+  ('BBC', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('NPR', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('PBS', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('The Wall Street Journal', 'HIGH', 'RIGHT-CENTER BIAS', 80),
+  ('The Economist', 'HIGH', 'LEAST BIASED', 80),
+  ('Bloomberg', 'HIGH', 'LEAST BIASED', 80),
+  ('ABC News', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('CBS News', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('NBC News', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('The New York Times', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('The Washington Post', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('CNN', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('MSNBC', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('Fox News', 'MIXED', 'RIGHT BIAS', 45),
+  ('The Guardian', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('Al Jazeera', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('USA Today', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('The Hill', 'HIGH', 'LEAST BIASED', 80),
+  ('Politico', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('C-SPAN', 'VERY HIGH', 'LEAST BIASED', 95),
+  ('ProPublica', 'VERY HIGH', 'LEFT-CENTER BIAS', 95),
+  ('Snopes', 'VERY HIGH', 'LEAST BIASED', 95),
+  ('FactCheck.org', 'VERY HIGH', 'LEAST BIASED', 95),
+  ('PolitiFact', 'VERY HIGH', 'LEAST BIASED', 95),
+  ('The Atlantic', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('Time Magazine', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('Axios', 'HIGH', 'LEAST BIASED', 80),
+  ('The Daily Beast', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('HuffPost', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('Vox', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('Slate', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('Salon', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('Jacobin', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('Mother Jones', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('The Intercept', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('New York Post', 'MIXED', 'RIGHT-CENTER BIAS', 45),
+  ('The Daily Wire', 'MIXED', 'RIGHT BIAS', 45),
+  ('Newsmax', 'LOW', 'RIGHT BIAS', 25),
+  ('One America News', 'LOW', 'FAR RIGHT', 25),
+  ('Breitbart', 'LOW', 'FAR RIGHT', 25),
+  ('InfoWars', 'VERY LOW', 'CONSPIRACY', 5),
+  ('Natural News', 'VERY LOW', 'CONSPIRACY', 5),
+  ('The Gateway Pundit', 'VERY LOW', 'FAR RIGHT', 5),
+  ('Daily Kos', 'MIXED', 'LEFT BIAS', 45),
+  ('The Federalist', 'MIXED', 'RIGHT BIAS', 45),
+  ('National Review', 'MOSTLY FACTUAL', 'RIGHT-CENTER BIAS', 65),
+  ('The Weekly Standard', 'HIGH', 'RIGHT-CENTER BIAS', 80),
+  ('The Times-Picayune', 'HIGH', 'LEAST BIASED', 80),
+  ('NOLA.com', 'HIGH', 'LEAST BIASED', 80),
+  ('The Advocate', 'HIGH', 'LEAST BIASED', 80),
+  ('WDSU', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('WAFB', 'HIGH', 'LEAST BIASED', 80),
+  ('KATC', 'HIGH', 'LEAST BIASED', 80),
+  ('BuzzFeed News', 'MOSTLY FACTUAL', 'LEFT-CENTER BIAS', 65),
+  ('Vice News', 'MOSTLY FACTUAL', 'LEFT BIAS', 65),
+  ('The Daily Caller', 'MIXED', 'RIGHT BIAS', 45),
+  ('Epoch Times', 'LOW', 'FAR RIGHT', 25),
+  ('The Babylon Bee', 'SATIRE', 'RIGHT-CENTER BIAS', 0),
+  ('The Onion', 'SATIRE', 'LEAST BIASED', 0),
+  ('The Independent', 'HIGH', 'LEFT-CENTER BIAS', 80),
+  ('Sky News', 'HIGH', 'RIGHT-CENTER BIAS', 80),
+  ('Deutsche Welle', 'VERY HIGH', 'LEAST BIASED', 95),
+  ('France 24', 'HIGH', 'LEAST BIASED', 80),
+  ('Foreign Affairs', 'VERY HIGH', 'LEAST BIASED', 95),
+  ('The Conversation', 'VERY HIGH', 'LEAST BIASED', 95),
+  ('Scientific American', 'VERY HIGH', 'LEFT-CENTER BIAS', 95),
+  ('Nature', 'VERY HIGH', 'LEAST BIASED', 95),
+  ('AP News', 'VERY HIGH', 'LEAST BIASED', 95);

@@ -1,0 +1,14 @@
+project_id = "iplrkutqyyyxkhruyxnu"
+
+[functions.analyze-text]
+verify_jwt = false
+
+[functions.fetch-article]
+verify_jwt = false
+
+[functions.analyze-credibility]
+verify_jwt = false
+
+[functions.recent-news]
+verify_jwt = false
+
